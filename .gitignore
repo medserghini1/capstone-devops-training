@@ -5,3 +5,4 @@ __pycache__/
 .terraform/
 terraform.tfvars
 .pytest_cache
+report.xml
