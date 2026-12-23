@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: capstone-api:0.3
+          image: capstone-api:0.4
           ports: [{containerPort: 8000}]
           envFrom:
             - configMapRef: {name: capstone-config}
