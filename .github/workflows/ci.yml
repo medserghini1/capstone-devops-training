@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
 jobs:
+  lint:
+    uses: ./.github/workflows/lint.yml
+    with:
+      python-version: "3.12"
   test:
     runs-on: ubuntu-latest
     strategy:
@@ -16,11 +20,9 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
       - run: pip install -r requirements.txt -r requirements-dev.txt
-      - run: ruff check .
       - run: pytest -q --junitxml=report.xml
       - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: test-report-${{ matrix.python-version }}
           path: report.xml
-
