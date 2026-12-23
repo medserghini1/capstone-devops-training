@@ -1,3 +1,5 @@
+import os
+import os
 import time
 
 from fastapi import FastAPI, HTTPException, Request
@@ -38,3 +40,8 @@ def error():
 
 
 app.mount("/metrics", make_asgi_app())
+
+
+@app.get("/config")
+def config():
+    return {"env": os.getenv("APP_ENV", "local")}
