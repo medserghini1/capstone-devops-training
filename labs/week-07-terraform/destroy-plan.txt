@@ -1,0 +1,55 @@
+module.namespace.kubernetes_namespace.this: Refreshing state... [id=capstone]
+kubernetes_config_map.app: Refreshing state... [id=capstone/api-config]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # kubernetes_config_map.app will be destroyed
+  - resource "kubernetes_config_map" "app" {
+      - binary_data = {} -> null
+      - data        = {
+          - "LOG_LEVEL" = "info"
+        } -> null
+      - id          = "capstone/api-config" -> null
+      - immutable   = false -> null
+
+      - metadata {
+          - annotations      = {} -> null
+          - generation       = 0 -> null
+          - labels           = {} -> null
+          - name             = "api-config" -> null
+          - namespace        = "capstone" -> null
+          - resource_version = "14690" -> null
+          - uid              = "49a2b21f-268b-4abe-91f9-a8a74b744b13" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.namespace.kubernetes_namespace.this will be destroyed
+  - resource "kubernetes_namespace" "this" {
+      - id                               = "capstone" -> null
+      - wait_for_default_service_account = false -> null
+
+      - metadata {
+          - annotations      = {} -> null
+          - generation       = 0 -> null
+          - labels           = {} -> null
+          - name             = "capstone" -> null
+          - resource_version = "13849" -> null
+          - uid              = "62f87bb2-775f-431a-9ecc-dc729c50bf67" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+Plan: 0 to add, 0 to change, 2 to destroy.
+
+Changes to Outputs:
+  - namespace = "capstone" -> null
+
+GöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇGöÇ
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
