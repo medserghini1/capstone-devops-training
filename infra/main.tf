@@ -12,17 +12,23 @@ provider "kubernetes" {
   config_context = "kind-devops"
 }
 
-variable "namespace" {
-  type    = string
-  default = "capstone"
+module "namespace" {
+  source = "./modules/namespace"
+  name   = var.namespace
 }
 
-resource "kubernetes_namespace" "app" {
+moved {
+  from = kubernetes_namespace.app
+  to   = module.namespace.kubernetes_namespace.this
+}
+
+resource "kubernetes_config_map" "app" {
   metadata {
-    name = var.namespace
+    name      = "api-config"
+    namespace = module.namespace.name
   }
-}
 
-output "namespace" {
-  value = kubernetes_namespace.app.metadata[0].name
+  data = {
+    LOG_LEVEL = "info"
+  }
 }

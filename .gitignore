@@ -6,3 +6,5 @@ __pycache__/
 terraform.tfvars
 .pytest_cache
 report.xml
+
+tfplan
