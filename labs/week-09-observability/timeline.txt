@@ -1,0 +1,5 @@
+14:59:26 errors start
+15:01:16 alert pending
+15:06:15 alert firing
+15:11:49 errors stopped
+15:17:15 alert last seen firing
