@@ -3,6 +3,10 @@ groups:
     rules:
       - alert: HighErrorRate
         expr: >
-          sum(rate(http_requests_total{status=~"5.."}[5m]))
-          / sum(rate(http_requests_total[5m])) > 0.05
+          sum(rate(http_requests_total{status=~"5..",path!~"/health|/ready|/metrics.*"}[5m]))
+          / sum(rate(http_requests_total{path!~"/health|/ready|/metrics.*"}[5m])) > 0.05
         for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "API 5xx error rate above 5% for 5 minutes"
