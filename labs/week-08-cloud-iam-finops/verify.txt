@@ -1,0 +1,64 @@
+## Buckets
+2026-12-24 10:56:51 capstone-models
+## Policy
+{
+    "PolicyVersion": {
+        "Document": {
+            "Statement": [
+                {
+                    "Action": [
+                        "s3:GetObject"
+                    ],
+                    "Effect": "Allow",
+                    "Resource": "arn:aws:s3:::capstone-models/models/*"
+                }
+            ],
+            "Version": "2012-10-17"
+        },
+        "VersionId": "v1",
+        "IsDefaultVersion": true,
+        "CreateDate": "2026-12-24T09:57:07.328272+00:00"
+    }
+}
+## Bucket tags
+{
+    "TagSet": [
+        {
+            "Key": "CostCenter",
+            "Value": "esisa-tp8"
+        },
+        {
+            "Key": "Environment",
+            "Value": "dev"
+        },
+        {
+            "Key": "Owner",
+            "Value": "medserghini1"
+        },
+        {
+            "Key": "Project",
+            "Value": "capstone"
+        }
+    ]
+}
+## Policy tags
+{
+    "Tags": [
+        {
+            "Key": "CostCenter",
+            "Value": "esisa-tp8"
+        },
+        {
+            "Key": "Environment",
+            "Value": "dev"
+        },
+        {
+            "Key": "Owner",
+            "Value": "medserghini1"
+        },
+        {
+            "Key": "Project",
+            "Value": "capstone"
+        }
+    ]
+}
