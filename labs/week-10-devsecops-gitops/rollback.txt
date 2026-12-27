@@ -1,0 +1,16 @@
+﻿## 3 replicas 21:17:07
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/capstone-api   3/3     3            3           43m
+
+NAME                                               REFERENCE                 TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/capstone-api   Deployment/capstone-api   cpu: 3%/50%   3         6         3          43m
+## After revert 21:24:22
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/capstone-api   2/2     2            2           50m
+
+NAME                                               REFERENCE                 TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/capstone-api   Deployment/capstone-api   cpu: 3%/50%   2         6         2          50m
+70f26f0 Merge pull request #18 from medserghini1/revert/tp10-replicas
+fcf7e9d Revert "feat(tp10): scale capstone-api to 3 replicas"
+ed441c4 Merge pull request #17 from medserghini1/feat/tp10-replicas
+69efe8a feat(tp10): scale capstone-api to 3 replicas
