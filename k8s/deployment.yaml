@@ -17,6 +17,10 @@ spec:
           envFrom:
             - configMapRef: {name: capstone-config}
             - secretRef: {name: capstone-secret}
+          startupProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 5
+            failureThreshold: 30
           readinessProbe:
             httpGet: {path: /ready, port: 8000}
             initialDelaySeconds: 3
