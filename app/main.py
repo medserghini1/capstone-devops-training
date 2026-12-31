@@ -1,5 +1,7 @@
+import json
 import os
 import time
+from pathlib import Path
 
 import requests
 from fastapi import FastAPI, HTTPException, Request
@@ -53,6 +55,8 @@ OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:1b")
 
 @app.post("/ask")
 def ask(prompt: str):
+    if os.getenv("ASK_BACKEND", "ollama") == "sklearn":
+        return ask_sklearn()
     t0 = time.time()
     try:
         r = requests.post(
@@ -69,4 +73,19 @@ def ask(prompt: str):
         "latency_s": round(time.time() - t0, 3),
         "prompt_tokens": data.get("prompt_eval_count", 0),
         "completion_tokens": data.get("eval_count", 0),
+    }
+
+
+def ask_sklearn():
+    t0 = time.perf_counter()
+    m = json.loads((Path(__file__).parent / "model.json").read_text())
+    scores = [
+        sum(w * v for w, v in zip(row, m["sample"])) + b
+        for row, b in zip(m["coef"], m["intercept"])
+    ]
+    return {
+        "answer": m["classes"][scores.index(max(scores))],
+        "latency_s": round(time.perf_counter() - t0, 6),
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
     }

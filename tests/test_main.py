@@ -27,3 +27,9 @@ def test_ask(monkeypatch):
     body = client.post("/ask?prompt=bonjour").json()
     assert body["answer"] == "salut"
     assert body["completion_tokens"] == 2
+
+
+def test_ask_sklearn(monkeypatch):
+    monkeypatch.setenv("ASK_BACKEND", "sklearn")
+    body = client.post("/ask?prompt=bonjour").json()
+    assert body["answer"] in {"setosa", "versicolor", "virginica"}

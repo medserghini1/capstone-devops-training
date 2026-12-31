@@ -4,6 +4,7 @@ metadata:
   name: capstone-config
 data:
   APP_ENV: kind
+  ASK_BACKEND: sklearn
 ---
 apiVersion: v1
 kind: Secret
