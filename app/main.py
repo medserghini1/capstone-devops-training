@@ -1,6 +1,7 @@
 import os
 import time
 
+import requests
 from fastapi import FastAPI, HTTPException, Request
 from prometheus_client import Counter, Histogram, make_asgi_app
 
@@ -44,3 +45,28 @@ app.mount("/metrics", make_asgi_app())
 @app.get("/config")
 def config():
     return {"env": os.getenv("APP_ENV", "local")}
+
+
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://ollama:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:1b")
+
+
+@app.post("/ask")
+def ask(prompt: str):
+    t0 = time.time()
+    try:
+        r = requests.post(
+            f"{OLLAMA_URL}/api/generate",
+            json={"model": OLLAMA_MODEL, "prompt": prompt, "stream": False},
+            timeout=120,
+        )
+        r.raise_for_status()
+    except requests.RequestException as exc:
+        raise HTTPException(status_code=502, detail="LLM indisponible") from exc
+    data = r.json()
+    return {
+        "answer": data.get("response", ""),
+        "latency_s": round(time.time() - t0, 3),
+        "prompt_tokens": data.get("prompt_eval_count", 0),
+        "completion_tokens": data.get("eval_count", 0),
+    }
