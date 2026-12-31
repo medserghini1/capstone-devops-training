@@ -13,3 +13,17 @@ def test_health():
 
 def test_predict():
     assert client.get("/predict?x=1").json()["label"] == "positive"
+
+
+def test_ask(monkeypatch):
+    class FakeResponse:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"response": "salut", "prompt_eval_count": 3, "eval_count": 2}
+
+    monkeypatch.setattr("app.main.requests.post", lambda *a, **k: FakeResponse())
+    body = client.post("/ask?prompt=bonjour").json()
+    assert body["answer"] == "salut"
+    assert body["completion_tokens"] == 2
