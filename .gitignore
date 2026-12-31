@@ -8,3 +8,6 @@ terraform.tfvars
 report.xml
 
 tfplan
+mlflow.db
+mlruns/
+mlartifacts/
